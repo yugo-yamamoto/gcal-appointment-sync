@@ -49,7 +49,7 @@
   function pageParams() {
     const h = document.documentElement.outerHTML;
     const v = (document.querySelector('meta[name="build-label"]') || {}).content || null;
-    const m = h.match(/"([A-Za-z0-9_-]{20,40})",null,"(prod-[^"]+\.web)"/);
+    const m = h.match(/"([A-Za-z0-9_:-]{20,60})",null,"(prod-[^"]+\.web)"/);
     if (!(v && m)) fail('HTML から secid / バージョンが読めない（Google の画面が変わった可能性。CDP で記録し直す）');
     return { version: v, secid: m[1], server: m[2] };
   }
